@@ -19,8 +19,7 @@ class Mahasiswa {
         $stmt->execute();
         return $stmt;
     }
-
-    public function create() {
+ public function create() {
         $query = "INSERT INTO " . $this->table_name . " (npm, nama, jurusan) VALUES (?, ?, ?)";
         $stmt = $this->conn->prepare($query);
 
@@ -30,7 +29,6 @@ class Mahasiswa {
 
         return false;
     }
-
     public function update() {
         $query = "UPDATE " . $this->table_name . " 
                   SET npm = ?, nama = ?, jurusan = ? 
